@@ -1,13 +1,27 @@
 package com.battlearena;
 
-/**
- * Hello world!
- *
- */
-public class App 
-{
-    public static void main( String[] args )
-    {
-        System.out.println( "Hello World!" );
+import com.battlearena.shared.events.MoveEvent;
+import com.battlearena.shared.models.Position;
+
+public class App {
+    public static void main(String[] args) {
+        Position from = Position.create(2, 3);
+        Position to = Position.create(3, 3);
+
+        MoveEvent moveEvent = new MoveEvent("player1", 5L, from, to);
+
+        System.out.println("Event: " + moveEvent);
+        System.out.println("Event Type: " + moveEvent.getEventType());
+        System.out.println("Player: " + moveEvent.getPlayerId());
+        System.out.println("Timestamp: " + moveEvent.getLamportTime());
+        System.out.println("From: " + moveEvent.getFromPosition());
+        System.out.println("To: " + moveEvent.getToPosition());
+        System.out.println("JSON Data: " + moveEvent.getEventData());
+
+        MoveEvent laterEvent = new MoveEvent("player2", 10L,
+                Position.create(5, 5), Position.create(6, 6));
+
+        System.out.println("\nEvent Ordering Test:");
+        System.out.println("Earlier event < Later event: " + (moveEvent.compareTo(laterEvent) < 0));
     }
 }
