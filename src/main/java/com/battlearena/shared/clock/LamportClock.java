@@ -1,4 +1,4 @@
-package org.battlearena.shared.clock;
+package com.battlearena.shared.clock;
 import java.util.concurrent.atomic.AtomicLong;
 import lombok.*;
 

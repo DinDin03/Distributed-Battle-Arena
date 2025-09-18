@@ -1,4 +1,4 @@
-package org.battlearena;
+package com.battlearena;
 
 /**
  * Hello world!

@@ -1,4 +1,4 @@
-package org.battlearena;
+package com.battlearena;
 
 import junit.framework.Test;
 import junit.framework.TestCase;
