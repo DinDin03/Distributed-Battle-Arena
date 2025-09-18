@@ -15,9 +15,7 @@ public class LamportClock {
     }
 
     public long update(long receivedTime){
-        return clock.updateAndGet(currentTime -> {
-            return Math.max(currentTime, receivedTime) + 1;
-        });
+        return clock.updateAndGet(currentTime -> Math.max(currentTime, receivedTime) + 1);
     }
 
     public long getTime(){
